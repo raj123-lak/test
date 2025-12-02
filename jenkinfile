@@ -1,0 +1,42 @@
+pipeline {
+    agent any 
+
+    stages {
+        stage('stage 1') {
+            steps {
+                echo 'Git pipeline started...'
+            
+            }
+        }
+        stage('stage 2') {
+            steps {
+                echo 'Git pipeline completed'
+                
+            }
+        }
+        stage('stage 3') {
+            steps {
+                echo 'Deploying the application...'
+                
+            }
+        }
+      stage('stage 4') {
+            steps {
+                echo 'Git pipeline running'
+                
+            }
+        }
+    }
+
+    post { 
+        always {
+            echo 'Pipeline finished.'
+        }
+        success {
+            echo 'Pipeline completed successfully!'
+        }
+        failure {
+            echo 'Pipeline failed!'
+        }
+    }
+}
